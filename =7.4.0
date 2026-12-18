@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.20, settings: alz_predictor.settings.dev (from ini)
+rootdir: /workspaces/alz_predictor
+configfile: pytest.ini
+plugins: platformdirs-4.14.0, anyio-4.15.1, mock-3.17.0, django-4.14.0, Faker-40.83.0
+collected 65 items
+
+accounts/tests.py .............                                          [ 20%]
+api/tests.py ......
+
+=============================== warnings summary ===============================
+accounts/tests.py: 13 warnings
+api/tests.py: 4 warnings
+  /home/codespace/.local/lib/python3.14/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspaces/alz_predictor/staticfiles/
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/home/codespace/.local/lib/python3.14/site-packages/django/utils/crypto.py:77: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+======================= 19 passed, 17 warnings in 10.36s =======================
