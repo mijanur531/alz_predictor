@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.views import View
 from django.utils.http import urlencode
 from django.contrib import messages
+from accounts.models import User
 from .models import Doctor, Appointment
 from .forms import AppointmentBookingForm
 
@@ -13,6 +14,9 @@ class AppointmentBookingView(View):
 
     def get_context_data(self, request, form=None):
         doctors = Doctor.objects.filter(is_active=True).order_by("department", "name")
+        nurses = User.objects.filter(role="nurse", is_active=True).select_related(
+            "provider_profile"
+        ).order_by("first_name", "last_name")
         department = request.GET.get("department", "")
         if department in dict(Doctor.DEPARTMENT_CHOICES):
             doctors = doctors.filter(department=department)
@@ -33,6 +37,7 @@ class AppointmentBookingView(View):
 
         return {
             "doctors": doctors,
+            "nurses": nurses,
             "appointments": patient_appointments,
             "departments": Doctor.DEPARTMENT_CHOICES,
             "booking_form": form,

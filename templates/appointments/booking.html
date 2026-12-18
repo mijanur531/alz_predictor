@@ -122,6 +122,57 @@
         </div>
     </div>
 
+    {% if user.is_authenticated %}
+    <!-- Nurses Directory -->
+    <div class="col-12 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold text-dark mb-0">Available Nursing Specialists</h3>
+                <small class="text-muted">Geriatric and clinical nursing support for patients</small>
+            </div>
+            <div class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                {{ nurses|length }} Nurses Available
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for nurse in nurses %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center fw-bold border"
+                             style="width:72px;height:72px;font-size:1.5rem;">
+                            {{ nurse.get_full_name|default:nurse.username|first|upper }}
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center gap-1">
+                                <h5 class="fw-bold text-dark mb-0">{{ nurse.get_full_name|default:nurse.username }}</h5>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill py-0 px-1">✓</span>
+                            </div>
+                            <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1 small my-1">
+                                {{ nurse.provider_profile.department|default:"Nursing" }}
+                            </span>
+                            <div class="small text-muted">{{ nurse.provider_profile.qualification|default:"Registered Nurse" }}</div>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        Clinical care, patient triage, medication support, and ongoing neurological wellness monitoring.
+                    </p>
+                    <div class="mt-auto">
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">Available for patient support</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-4 bg-white rounded-4 shadow-sm border">
+                    <p class="text-muted mb-0">No nurses are currently available.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
     {% if user.is_authenticated and user.role == 'patient' %}
     <div class="col-12" id="booking-form-section">
         <div class="card border-0 shadow-sm rounded-4 p-4">

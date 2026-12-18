@@ -153,7 +153,57 @@ def seed_data():
             defaults=doc
         )
         doctor_objs.append(obj)
-    print(f"Seeded {len(doctor_objs)} verified specialist doctors.")
+
+    departments = [choice[0] for choice in Doctor.DEPARTMENT_CHOICES]
+    first_names = ["Amelia", "Benjamin", "Chloe", "Daniel", "Emma", "Felix", "Grace", "Henry", "Isabella", "Julian"]
+    last_names = ["Anderson", "Bennett", "Carter", "Davis", "Evans", "Foster", "Garcia", "Harris", "Ibrahim", "Johnson"]
+    for i in range(45):
+        department = departments[i % len(departments)]
+        first_name = first_names[i % len(first_names)]
+        last_name = last_names[(i // len(first_names)) % len(last_names)]
+        Doctor.objects.update_or_create(
+            email=f"specialist{i + 1:02d}@alzpredictor.com",
+            defaults={
+                "name": f"Dr. {first_name} {last_name}",
+                "specialty": f"{department} Clinical Specialist",
+                "department": department,
+                "qualification": "MD, Board Certified Specialist",
+                "experience_years": 8 + (i % 18),
+                "rating": round(4.70 + ((i % 25) / 100), 2),
+                "consultation_fee": 125 + ((i % 8) * 15),
+                "avatar_url": f"https://images.unsplash.com/photo-{1622253692010 + i}?w=300&h=300&fit=crop&crop=face",
+                "phone": f"+1 (555) {100 + i}-{1000 + i}",
+                "bio": f"Experienced {department.lower()} specialist providing evidence-based, patient-focused cognitive healthcare.",
+                "available_days": "Mon, Tue, Thu, Fri" if i % 2 else "Mon, Wed, Thu, Sat",
+                "available_hours": "08:30 AM - 04:30 PM" if i % 3 else "09:00 AM - 05:00 PM",
+                "is_active": True,
+            },
+        )
+
+    User.objects.filter(username="nurse_50").delete()
+    for i in range(49):
+        first_name = first_names[i % len(first_names)]
+        last_name = last_names[(i // len(first_names)) % len(last_names)]
+        department = "Geriatrics" if i % 3 == 0 else ("Neurology" if i % 3 == 1 else "General Medicine")
+        nurse, created = User.objects.get_or_create(
+            username=f"nurse_{i + 1:02d}",
+            defaults={
+                "email": f"nurse{i + 1:02d}@alzpredictor.com",
+                "role": "nurse",
+                "first_name": first_name,
+                "last_name": last_name,
+                "is_active": True,
+            },
+        )
+        if created:
+            nurse.set_password("password123")
+            nurse.save()
+        profile = nurse.provider_profile
+        profile.department = department
+        profile.qualification = "BSN, Certified Clinical Nurse"
+        profile.save()
+
+    print("Seeded 50 verified specialist doctors and 50 nursing specialists.")
 
     # 4. Create Patients
     patient_user, created = User.objects.get_or_create(
