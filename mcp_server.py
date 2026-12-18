@@ -7,13 +7,20 @@ prescription analysis, doctor consultation, and cognitive VR mapping.
 import sys
 import json
 import os
+import importlib
 import django
+
+# Ensure the Django project directory is importable when this file is run directly
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 # Setup Django environment
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'alz_predictor.settings.dev')
 django.setup()
 
-from core.engine import predictor_engine
+core_engine = importlib.import_module("core.engine")
+predictor_engine = core_engine.predictor_engine
 from prescriptions.views import CLINICAL_DRUG_DATABASE
 from appointments.models import Doctor, Appointment
 from accounts.models import User, PatientProfile
